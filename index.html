@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <title>Ticketing</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -37,7 +37,7 @@
     </div>
     <div class="scroll">
       <table>
-        <thead><tr><th>ID</th><th>Judul</th><th>Kategori</th><th>Prioritas</th><th>Status</th><th>Assignee</th><th>Diperbarui</th></tr></thead>
+        <thead><tr><th>ID</th><th>Judul</th><th>Kategori</th><th>Prioritas</th><th>Status</th><th>Assignee</th><th>Due date</th><th>Progress</th><th>Diperbarui</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -55,10 +55,21 @@
       <label>Prioritas<select name="priority"></select></label>
       <label>Status<select name="status"></select></label>
       <label>Assignee (username GitHub)<input name="assignee"></label>
+      <label>Due date<input name="dueDate" type="date"></label>
+    </div>
+    <h3>Progress: <output id="pct">0%</output></h3>
+    <input name="progress" type="range" min="0" max="100" step="5" value="0" aria-label="Persentase progress">
+    <label>Catatan progress<textarea name="progressNote" rows="2" placeholder="Apa yang sudah dikerjakan?"></textarea></label>
+    <ul id="progressLog" class="log"></ul>
+    <h3>Screenshot</h3>
+    <div id="attachments" class="thumbs"></div>
+    <label>Tambah gambar (atau tekan Ctrl+V untuk menempel)<input name="files" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+    <ul id="pending"></ul>
+    <div>
     </div>
     <div id="commentBox">
       <h3>Komentar</h3>
-      <ul id="comments"></ul>
+      <ul id="comments" class="log"></ul>
       <textarea name="comment" rows="2" placeholder="Tulis komentar..."></textarea>
     </div>
     <p id="dlgMsg" role="alert"></p>

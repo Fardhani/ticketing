@@ -31,3 +31,12 @@ dialog::backdrop{background:#0008}
 #comments{list-style:none;padding:0}
 #comments li{border-top:1px solid var(--line);padding:6px 0;white-space:pre-wrap}
 .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.late{color:#cf222e;font-weight:600}
+input[type=range]{width:100%;padding:0}
+.log{list-style:none;padding:0}
+.log li{border-top:1px solid var(--line);padding:6px 0;white-space:pre-wrap}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+figure{margin:0;width:140px;overflow-wrap:anywhere;font-size:12px}
+figure img{width:100%;cursor:zoom-in;border:1px solid var(--line);border-radius:6px}
+figure.zoom{width:100%}
+figure.zoom img{cursor:zoom-out}

@@ -49,5 +49,10 @@ Buka aplikasi, isi pemilik repo, nama repo data, dan token.
 - Backup: **Code > Download ZIP** pada repo data.
 - Batas: daftar folder GitHub API maksimal 1.000 file. Di atas itu, perlu pengembangan lanjutan (mis. arsip).
 
+## Screenshot, progress, due date
+- Gambar PNG/JPG/GIF/WebP, maksimal 5 MB per file, disimpan di `attachments/<ID>/` pada repo data.
+- Tiket disebut terlambat jika due date sudah lewat dan status bukan Resolved/Closed.
+- Menghapus lampiran dilakukan manual di repo data. File tetap ada di riwayat Git, jadi sensor data sensitif sebelum diunggah.
+
 ## Kustomisasi
 Edit `config.js` untuk kategori, prioritas, status, dan prefix ID.
