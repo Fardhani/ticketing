@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Ticketing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Ticketing</h1>
+  <span id="who"></span>
+  <button id="logout" hidden>Keluar</button>
+</header>
+<p id="msg" role="status"></p>
+
+<main>
+  <form id="login" class="card narrow" hidden>
+    <h2>Hubungkan ke database</h2>
+    <label>Pemilik repo data (username / organisasi)<input name="owner" required></label>
+    <label>Nama repo data<input name="repo" required></label>
+    <label>GitHub token<input name="token" type="password" required autocomplete="off"></label>
+    <label class="inline"><input name="remember" type="checkbox"> Ingat di perangkat ini</label>
+    <button class="primary">Masuk</button>
+  </form>
+
+  <section id="app" hidden>
+    <div id="stats"></div>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Cari judul, ID, assignee...">
+      <select id="fStatus"></select>
+      <select id="fPriority"></select>
+      <button id="refresh">Muat ulang</button>
+      <button id="export">Export CSV</button>
+      <button id="new" class="primary">+ Tiket baru</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>ID</th><th>Judul</th><th>Kategori</th><th>Prioritas</th><th>Status</th><th>Assignee</th><th>Diperbarui</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form id="ticket">
+    <h2 id="dlgTitle"></h2>
+    <p id="meta"></p>
+    <label>Judul<input name="title" required maxlength="150"></label>
+    <label>Deskripsi<textarea name="description" rows="5"></textarea></label>
+    <div class="grid">
+      <label>Kategori<select name="category"></select></label>
+      <label>Prioritas<select name="priority"></select></label>
+      <label>Status<select name="status"></select></label>
+      <label>Assignee (username GitHub)<input name="assignee"></label>
+    </div>
+    <div id="commentBox">
+      <h3>Komentar</h3>
+      <ul id="comments"></ul>
+      <textarea name="comment" rows="2" placeholder="Tulis komentar..."></textarea>
+    </div>
+    <p id="dlgMsg" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="close">Tutup</button>
+      <button class="primary" id="save">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
